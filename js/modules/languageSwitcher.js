@@ -155,14 +155,6 @@
     document.addEventListener('DOMContentLoaded', function () {
         initLanguageSwitcher();
 
-        // Set default I18n if available - Settings'den varsayılan dil
-        const defaultLang = window.Settings?.defaultLanguage || 'tr';
-        if (window.I18nTr) {
-            window.I18n.translations = window.I18nTr;
-            window.I18n.current = window.I18nTr;
-            window.I18n.currentLanguage = defaultLang;
-        }
-
         // Load saved language immediately (removed setTimeout for better performance)
         loadSavedLanguage();
     });
