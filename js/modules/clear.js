@@ -7,25 +7,6 @@
 
     const clearBtn = document.getElementById('clearBtn');
 
-    // Eklenti sistemini başlat ve örnek eklentileri yükle
-    function initializeSystems() {
-        // Eklenti sistemini başlat ve örnek eklentileri yükle
-        if (window.PluginSystem) {
-            window.PluginSystem.registerSamplePlugins();
-            window.PluginSystem.initializeAllPlugins();
-            console.log('Plugin System initialized');
-
-            // Eklenti listesini konsola yazdır
-            const plugins = window.PluginSystem.listPlugins();
-            console.log('Registered Plugins:', plugins);
-        }
-    }
-
-    // Sistemleri başlat (sayfa yüklendiğinde)
-    window.addEventListener('load', () => {
-        setTimeout(initializeSystems, 100);
-    });
-
     function clearForm() {
         const priceInput = document.getElementById(Constants.ELEMENT_IDS.PRICE);
         const islemMerkeziInput = document.getElementById(Constants.ELEMENT_IDS.ISLEM_MERKEZI);
@@ -35,18 +16,12 @@
         const resultEl = document.getElementById(Constants.ELEMENT_IDS.RESULT);
         const unpaidOption = document.getElementById('payOdenmemis');
 
-        priceInput.value = '';
-        priceInput.classList.remove('is-valid', 'is-invalid');
-        islemMerkeziInput.value = '';
-        gonderenInput.value = '';
-        alanInput.value = '';
-        kartSahibiInput.value = '';
+        [priceInput, islemMerkeziInput, gonderenInput, alanInput, kartSahibiInput].forEach(el => {
+            el.value = '';
+            el.classList.remove('is-valid', 'is-invalid');
+        });
+        document.getElementById(Constants.ELEMENT_IDS.CURRENCY).classList.remove('is-valid', 'is-invalid');
         unpaidOption.checked = true;
-
-        bootstrap.Collapse.getOrCreateInstance(document.getElementById('islemMerkeziGroup'), { toggle: false }).hide();
-        bootstrap.Collapse.getOrCreateInstance(document.getElementById('gonderenGroup'), { toggle: false }).hide();
-        bootstrap.Collapse.getOrCreateInstance(document.getElementById('alanGroup'), { toggle: false }).hide();
-        bootstrap.Collapse.getOrCreateInstance(document.getElementById('kartSahibiGroup'), { toggle: false }).hide();
 
         resultEl.textContent = '';
         resultEl.classList.remove('text-danger', 'text-success');
@@ -59,10 +34,10 @@
 
     clearBtn.addEventListener('click', clearForm);
 
-    document.addEventListener('keyup', e => {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            clearForm();
-        }
+    // keydown: açık dropdown Esc'i kendisi tüketir (defaultPrevented), form silinmez
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.repeat) return;
+        e.preventDefault();
+        clearForm();
     });
 })();
