@@ -122,59 +122,51 @@ const Utils = (function () {
         return parts.join(' ').trim();
     }
 
+    // Fiyat metnini ayrıştırır: "1.234,56", "1,234.56", "150.50", "₺1.234,56" ...
+    // Geçersiz, negatif, 2'den fazla ondalıklı veya 13 haneden büyük değerlerde null döner.
+    function parsePrice(value, currency = 'TRY') {
+        const text = String(value).replace(/₺|\$|€|TRY|USD|EUR|TL/gi, '').replace(/\s/g, '');
+        if (!/^(\d[\d.,]*|[.,]\d+)$/.test(text)) return null;
+
+        const lastDot = text.lastIndexOf('.');
+        const lastComma = text.lastIndexOf(',');
+        const last = Math.max(lastDot, lastComma);
+        let decimalAt = -1;
+
+        if (lastDot >= 0 && lastComma >= 0) {
+            decimalAt = last;
+        } else if (last >= 0) {
+            // Tek tür ayraç: tekrar ediyorsa veya "1.234" gibi yerel binlik biçimindeyse binlik ayracıdır
+            const sep = text[last];
+            const groupSep = currency === 'USD' ? ',' : '.';
+            const repeated = text.indexOf(sep) !== last;
+            const grouped = sep === groupSep && /^[1-9]\d{0,2}[.,]\d{3}$/.test(text);
+            if (!repeated && !grouped) decimalAt = last;
+        }
+
+        const intPart = decimalAt >= 0 ? text.slice(0, decimalAt) : text;
+        const fraction = decimalAt >= 0 ? text.slice(decimalAt + 1) : '';
+        if (!/^\d{0,2}$/.test(fraction)) return null;
+        if (!/^(\d*|\d{1,3}([.,])\d{3}(\2\d{3})*)$/.test(intPart)) return null;
+
+        const digits = intPart.replace(/[.,]/g, '').replace(/^0+(?=\d)/, '') || '0';
+        if (digits.length > 13) return null;
+
+        const cents = fraction.padEnd(2, '0');
+        return { lira: Number(digits), kurus: Number(cents), value: Number(`${digits}.${cents}`) };
+    }
+
     function formatOnBlur(value) {
         if (!value) return '';
 
-        // Seçilen currency'yi al
-        const currencySelect = document.getElementById('currency');
-        const selectedCurrency = currencySelect ? currencySelect.value : 'TRY';
+        const currency = document.getElementById('currency')?.value || 'TRY';
+        const price = parsePrice(value, currency);
+        if (!price) return value;
 
-        // Currency sembollerini tanımla
-        const currencySymbols = window.I18nTr.formatting.currencySymbols;
-
-        // Locale mapping for currencies
-        const localeMap = window.I18nTr.formatting.localeMap;
-
-        const symbol = currencySymbols[selectedCurrency];
-        const locale = localeMap[selectedCurrency];
-
-        // Eğer zaten herhangi bir currency sembolü içeriyorsa, parse et ve yeniden formatla
-        const allSymbols = Object.values(currencySymbols);
-        const hasAnySymbol = allSymbols.some(sym => value.includes(sym));
-        if (hasAnySymbol) {
-            // Tüm symbol'leri çıkar
-            let cleanValue = value;
-            allSymbols.forEach(sym => {
-                cleanValue = cleanValue.split(sym).join('');
-            });
-
-            // Currency'e göre doğru parsing yap
-            // en-US: virgül bin ayracı, nokta ondalık ayracı
-            // tr-TR/de-DE: nokta bin ayracı, virgül ondalık ayracı
-            let num;
-            if (locale === 'en-US') {
-                // US format: sadece virgülleri kaldır (bin ayracı), noktayı koru
-                cleanValue = cleanValue.replace(/,/g, '').trim();
-                num = parseFloat(cleanValue);
-            } else {
-                // TR/DE format: noktaları kaldır, virgülü noktaya çevir
-                cleanValue = cleanValue.replace(/\./g, '').replace(',', '.').trim();
-                num = parseFloat(cleanValue);
-            }
-
-            if (isNaN(num)) return value;
-            return new Intl.NumberFormat(locale, {
-                style: 'currency', currency: selectedCurrency, minimumFractionDigits: 2
-            }).format(num);
-        }
-
-        // Sadece rakamlardan oluşan değer için formatla
-        const cleanValue = String(value).replace(',', '.').trim();
-        const num = parseFloat(cleanValue);
-        if (isNaN(num)) return value;
+        const locale = window.I18nTr.formatting.localeMap[currency] || 'tr-TR';
         return new Intl.NumberFormat(locale, {
-            style: 'currency', currency: selectedCurrency, minimumFractionDigits: 2
-        }).format(num);
+            style: 'currency', currency, minimumFractionDigits: 2
+        }).format(price.value);
     }
 
     function setResult(text) {
@@ -192,12 +184,13 @@ const Utils = (function () {
         toastMessage.textContent = message;
         toastBox.classList.remove('bg-success', 'bg-danger');
         toastBox.classList.add(type === 'danger' ? 'bg-danger' : 'bg-success');
-        const toast = new bootstrap.Toast(toastBox);
+        const toast = bootstrap.Toast.getOrCreateInstance(toastBox);
         toast.show();
     }
 
     return {
         numberToWords,
+        parsePrice,
         formatOnBlur,
         setResult,
         validateRequired,
