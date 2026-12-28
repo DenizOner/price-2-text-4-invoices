@@ -61,7 +61,8 @@ function initI18nLoader() {
     const I18n = window.I18n;
     // Varsayılan dili Settings'den al, yoksa 'tr' kullan
     const defaultLanguage = window.Settings?.defaultLanguage || 'tr';
-    const currentLanguage = localStorage.getItem('selectedLanguage') || defaultLanguage;
+    const savedLanguage = localStorage.getItem('selectedLanguage');
+    const currentLanguage = ['tr', 'en'].includes(savedLanguage) ? savedLanguage : defaultLanguage;
 
     // Dil değiştirme fonksiyonu
     function changeLanguage(newLanguage) {
@@ -82,14 +83,6 @@ function initI18nLoader() {
 
     // Kaydedilen dili yükle
     function loadSavedLanguage() {
-        const savedLanguage = localStorage.getItem('selectedLanguage') || currentLanguage;
-
-        if (savedLanguage !== currentLanguage) {
-            console.log('Kaydedilen dil yükleniyor:', savedLanguage);
-            changeLanguage(savedLanguage);
-            return;
-        }
-
         console.log('Mevcut dil yükleniyor:', currentLanguage);
 
         // Çevirileri yükle ve uygula
@@ -116,6 +109,7 @@ function initI18nLoader() {
             if (window.I18n) {
                 window.I18n.translations = translations;
                 window.I18n.current = translations; // Config modülü için gerekli
+                document.documentElement.lang = language;
 
                 console.log('Çeviriler global fallback ile yüklendi:', language);
 
@@ -211,6 +205,10 @@ function initI18nLoader() {
             }
         });
 
+        document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+            element.setAttribute('aria-label', window.t(element.getAttribute('data-i18n-aria-label')));
+        });
+
         // Bootstrap tooltip'leri yenile (dil değişikliğinde güncellemek için)
         if (typeof window.refreshTooltips === 'function') {
             window.refreshTooltips();
@@ -230,11 +228,11 @@ function initI18nLoader() {
         }
 
         try {
-            const translations = await loadTranslations(language);
+            const translations = await loadTranslations(lang);
 
             if (translations) {
                 // Çevirileri güncelle
-                window.I18n.currentLanguage = language;
+                window.I18n.currentLanguage = lang;
                 window.I18n.translations = translations;
                 window.I18n.current = translations; // Config modülü için gerekli
 

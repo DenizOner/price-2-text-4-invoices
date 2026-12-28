@@ -1,5 +1,5 @@
 // Plugin System Module: Eklenti sistemi ile projeyi genişletilebilir hale getirir
-(function PluginSystem() {
+window.PluginSystem = (function PluginSystem() {
     // Dependency Injection ile bağımlılıkları al
     const Core = DIContainer.resolve('Core');
     const Constants = window.Constants;
@@ -54,9 +54,7 @@
         }
 
         // Config modülünü genişlet
-        Config.extendPaymentMethods({
-            [methodId]: config.text
-        });
+        Config.paymentTexts.set(methodId, config.text);
 
         // Constants'a ekle
         if (!Constants.PAYMENT_METHODS[methodId.toUpperCase()]) {
@@ -72,21 +70,13 @@
                 <div class="form-check">
                     <input class="form-check-input" type="radio" name="payment" id="pay${methodId}" value="${methodId}">
                     <label class="form-check-label" for="pay${methodId}">
-                        <i class="${config.icon || 'bi bi-puzzle'} me-1"></i> ${config.label}
+                        <i class="${config.icon || 'bi bi-puzzle'} me-1"></i> <span></span>
                     </label>
                 </div>
             `;
             paymentContainer.appendChild(newCol);
 
-            // Event listener ekle
-            const radio = newCol.querySelector('input[type="radio"]');
-            radio.addEventListener('change', e => {
-                Core.Bus.emit(Constants.EVENTS.FORM_CHANGED, {
-                    byUser: true,
-                    source: 'payment',
-                    value: methodId
-                });
-            });
+            newCol.querySelector('label span').textContent = config.label;
         }
 
         registeredPaymentMethods.set(methodId, config);
@@ -203,4 +193,4 @@
 })();
 
 // Modülü kaydet
-DIContainer.register('PluginSystem', () => window.PluginSystem);
+DIContainer.registerFactory('PluginSystem', () => window.PluginSystem);

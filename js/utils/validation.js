@@ -48,19 +48,6 @@ const Validation = (function () {
         return true;
     }
 
-    // XSS koruması için sanitization
-    function sanitizeInput(input) {
-        if (typeof input !== 'string') return input;
-
-        return input
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"')
-            .replace(/'/g, "'")
-            .replace(/\//g, '/');
-    }
-
     // Fiyat validasyonu - sadece sayı ve belirli semboller
     function validatePriceInput(value) {
         const pattern = /^[\d\s.,₺]*$/;
@@ -72,8 +59,7 @@ const Validation = (function () {
         required: validateRequired,
         numeric: validateNumeric,
         pattern: validatePattern,
-        price: validatePriceInput,
-        sanitize: sanitizeInput
+        price: validatePriceInput
     };
 
     function addValidator(name, fn) {
@@ -107,7 +93,6 @@ const Validation = (function () {
         validateOptional,
         validateNumeric,
         validatePattern,
-        sanitizeInput,
         validatePriceInput,
         addValidator,
         getValidator,

@@ -14,17 +14,17 @@
      * Tüm Bootstrap tooltip'lerini başlatır
      */
     function initTooltips() {
-        // Önce mevcut tooltip'leri temizle
-        disposeTooltips();
-
-        // Bootstrap tooltip'leri başlat
-        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-        tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl, {
-                trigger: 'hover focus',
-                placement: 'top',
-                animation: true
-            });
+        // Var olan tooltip'ler yalnızca güncellenir: animasyon sürerken dispose etmek Bootstrap 5.3.0'da hata verir
+        tooltipList = [...document.querySelectorAll('[data-bs-toggle="tooltip"]')].map(el => {
+            const existing = bootstrap.Tooltip.getInstance(el);
+            if (!existing) {
+                return new bootstrap.Tooltip(el, { trigger: 'hover focus', placement: 'top', animation: true });
+            }
+            // Tarayıcının kendi title balonu ikinci kez görünmesin
+            el.removeAttribute('title');
+            const title = el.getAttribute('data-bs-title');
+            if (title) existing.setContent({ '.tooltip-inner': title });
+            return existing;
         });
 
         console.log('Tooltips initialized:', tooltipList.length);

@@ -18,6 +18,10 @@
         if (formatted) {
             priceInput.value = formatted;
             Core.Bus.emit(Constants.EVENTS.FORM_CHANGED, { byUser: false, source: 'price:mask' });
+            // Uyarıyı her tuşta değil, alandan çıkarken göster
+            if (!Utils.parsePrice(formatted, currencySelect.value || 'TRY')) {
+                Utils.showToast(window.t('validation.invalidPrice'), 'danger');
+            }
         }
     });
 
@@ -34,19 +38,8 @@
         localStorage.setItem('selectedCurrency', currencySelect.value);
         console.log('Currency saved to localStorage:', currencySelect.value);
 
-        // Sadece sembolü değiştir, sayıyı koru
-        if (priceInput.value) {
-            const currencySymbols = window.I18nTr.formatting.currencySymbols;
-            const newSymbol = currencySymbols[currencySelect.value] || '';
-
-            // Mevcut sembolleri kaldır ve yeni sembolü ekle
-            let value = priceInput.value;
-            Object.values(currencySymbols).forEach(sym => {
-                value = value.split(sym).join('');
-            });
-
-            priceInput.value = newSymbol + value.trim();
-        }
+        // Sayıyı yeni para biriminin yerel biçimiyle yeniden yaz
+        priceInput.value = Utils.formatOnBlur(priceInput.value);
         Core.Bus.emit(Constants.EVENTS.FORM_CHANGED, { byUser: false, source: 'currency' });
     });
 })();

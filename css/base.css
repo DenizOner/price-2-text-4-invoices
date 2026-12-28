@@ -67,9 +67,6 @@ body.theme-transition {
 }
 
 /* Tüm ana elemanlarda optimize edilmiş geçiş yönetimi */
-body,
-body::before,
-body::after,
 .card,
 .form-control,
 pre#result,
@@ -83,6 +80,13 @@ input,
     will-change: background-color, color, border-color, opacity, box-shadow;
     transform: translateZ(0);
     /* Hardware acceleration */
+}
+
+/* body'ye transform verilmez: position: fixed öğeler (toast, arka plan) ekrana göre konumlanmalı */
+body,
+body::before,
+body::after {
+    transition: all 0.4s ease;
 }
 
 /* Optimize edilmiş form elementleri */

@@ -33,9 +33,9 @@
             "requiredAlan": "Lütfen alan hesap bilgisini giriniz."
         },
         "output": {
-            "kartSahibi": "Kart sahibi:",
-            "gonderenHesap": "Gönderen Hesap:",
-            "alanHesap": "Alan Hesap:",
+            "kartSahibi": "Kart sahibi",
+            "gonderenHesap": "Gönderen Hesap",
+            "alanHesap": "Alan Hesap",
             "odenmemisNote": "İşbu faturanın vadesi fatura tarihinden itibaren 7 iş günüdür. Vade tarihinde ödenmemesi halinde yasal haklar saklıdır."
         },
         "paymentTexts": {
@@ -61,8 +61,9 @@
         },
         "currency": {
             "lira": "Türk Lirası",
-            "lira_plural": "Lira",
+            "lira_plural": "Türk Lirası",
             "kurus": "Kuruş",
+            "kurus_plural": "Kuruş",
             "yalniz": "Yalnız",
             "belirtilmemis": "Belirtilmemiş",
             "sifir": "Sıfır",
@@ -70,10 +71,11 @@
             "dollar": "Amerikan Doları",
             "dollar_plural": "Amerikan Doları",
             "cent": "Sent",
-            "cent_plural": "Cent",
+            "cent_plural": "Sent",
             "euro": "Euro",
             "euro_plural": "Euro",
-            "cent_euro": "Sent"
+            "cent_euro": "Sent",
+            "cent_euro_plural": "Sent"
         },
         "html": {
             "title": "Fiyatı Yazıya Çevir",

@@ -2,12 +2,13 @@
 const Config = (function () {
     // Ödeme metinleri için state management
     let currentPaymentTexts = {};
+    const customPaymentTexts = {}; // set() ile eklenenler dil değişiminde korunur
     let isInitialized = false;
 
     // I18n modülünü bekle ve ödeme metinlerini güncelle
     const updatePaymentTexts = () => {
         if (typeof window !== 'undefined' && window.I18n && window.I18n.current && window.I18n.current.paymentTexts) {
-            currentPaymentTexts = { ...window.I18n.current.paymentTexts };
+            currentPaymentTexts = { ...window.I18n.current.paymentTexts, ...customPaymentTexts };
             isInitialized = true;
             console.log('✅ Config: Payment texts updated from I18n:', currentPaymentTexts);
 
@@ -76,7 +77,7 @@ const Config = (function () {
             // Replace placeholders like {merkez} with params
             let result = text;
             for (const [key, value] of Object.entries(params)) {
-                result = result.replace(new RegExp(`\\{${key}\\}`, 'g'), value);
+                result = result.replace(new RegExp(`\\{${key}\\}`, 'g'), () => value); // "$&" gibi girdiler aynen kalsın
             }
             return result;
         },
@@ -87,6 +88,7 @@ const Config = (function () {
             getAll: PaymentTextManager.getAllPaymentTexts,
             has: PaymentTextManager.hasPaymentText,
             set: (method, text) => {
+                customPaymentTexts[method] = text;
                 currentPaymentTexts[method] = text;
                 // Event yayınla
                 if (window.EventBus) {

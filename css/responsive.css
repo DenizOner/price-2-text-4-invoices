@@ -286,3 +286,31 @@
         outline-color: #66b2ff;
     }
 }
+/* ==================== MOBİL DÜZELTMELER ==================== */
+@media (max-width: 768px) {
+    /* Sağ üstteki butonlar kartın üstüne binmesin, tam genişliğe yayılmasın */
+    .container-centered {
+        padding-top: 4rem;
+    }
+
+    .top-right-flex .btn {
+        width: auto;
+    }
+
+    .top-right-flex #themeToggle {
+        width: 40px;
+    }
+
+    /* Radio butonları kutunun dışına taşmasın */
+    .form-check {
+        padding-left: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Fiyat alanı daralmasın */
+    .price-row > .col,
+    .price-row > .col-auto {
+        flex: 0 0 100%;
+    }
+}

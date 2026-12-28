@@ -6,7 +6,7 @@ A modern web application designed to convert price information into text.
 
 ## 🤝 Support the Project
 
-MiPower is developed with the vision of contributing value to the open-source community. Your support is vital to maintain this project's continuity and development speed.
+This project is developed with the vision of contributing value to the open-source community. Your support is vital to maintain this project's continuity and development speed.
 
 If you appreciate my work, you can support me through GitHub Sponsorships or the platforms below. Thank you in advance!
 
@@ -21,7 +21,7 @@ Alternatively, you can click the **Sponsor button (❤️)** in the top right co
 ## 📌 Features
 
 - **Price to Text Conversion**: Converts numerical price information to text in Turkish and English
-  - Example: `150,00 TL` → `"One Hundred Fifty Turkish Lira"`
+  - Example: `150,00 TL` → `"Only One Hundred Fifty Turkish Liras Zero Kurus"`
 
 - **Multi-Language Support**
   - Turkish (default)
@@ -51,7 +51,7 @@ Alternatively, you can click the **Sponsor button (❤️)** in the top right co
 - **HTML5** - Semantic markup
 - **CSS3** - Modern styling, animations, responsive design
 - **JavaScript (ES6+)** - Vanilla JS, modular architecture
-- **No external dependencies** - Completely independent, lightweight structure
+- **Bootstrap 5.3 and Bootstrap Icons** - Loaded from the jsDelivr CDN; no build step
 
 ## 📦 Installation
 
@@ -67,13 +67,13 @@ cd price-2-text-4-invoices
 
 3. Open `index.html` in your browser.
 
-> **Note**: The project does not require any server. It runs directly in the browser.
+> **Note**: The project does not require any server, but it needs internet access to load Bootstrap from the CDN.
 
 ## 🚀 Usage
 
 1. Enter the numerical value in the price field (e.g., `150.50`)
 2. Select the currency
-3. Click the "Convert to Text" button
+3. The text is generated as you type
 4. Copy the result or use it directly
 
 ### Additional Fields

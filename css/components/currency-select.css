@@ -29,3 +29,8 @@ body.dark-mode #currency option {
     background-color: var(--bg-element, #3a3a3a);
     color: #f8f9fa;
 }
+
+/* Koyu temada açılır ok görünür olsun */
+body.dark-mode #currency {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f8f9fa' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}

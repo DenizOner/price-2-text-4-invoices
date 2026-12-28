@@ -36,7 +36,7 @@
       </ul>
     </div>
     <button id="themeToggle" class="btn btn-outline-secondary btn-sm" data-bs-toggle="tooltip"
-      data-i18n-tooltip="html.themeToggleTooltip" aria-label="Tema değiştir">🌙</button>
+      data-i18n-tooltip="html.themeToggleTooltip" data-i18n-aria-label="html.themeToggleTooltip">🌙</button>
     <a id="adminPanelLink" href="#" target="_blank" class="btn btn-warning" data-bs-toggle="tooltip"
       data-i18n-tooltip="html.adminTooltip">
       <i class="bi bi-gear me-1"></i> <span data-i18n="admin.buttonText"></span>
@@ -48,11 +48,10 @@
 
       <div class="mb-3">
         <label for="price" class="form-label" data-i18n="html.priceLabel"></label>
-        <div class="row">
+        <div class="row price-row g-2">
           <div class="col">
             <input type="text" id="price" class="form-control price-input" inputmode="decimal" placeholder=""
-              data-i18n="html.pricePlaceholder" data-bs-toggle="tooltip" data-i18n-tooltip="html.priceTooltip"
-              pattern="\d+(?:[.,]\d{1,2})?" required>
+              data-i18n="html.pricePlaceholder" data-bs-toggle="tooltip" data-i18n-tooltip="html.priceTooltip" required>
           </div>
           <div class="col-auto">
             <select id="currency" class="form-select" data-bs-toggle="tooltip" data-i18n-tooltip="html.currencyTooltip"
@@ -197,7 +196,6 @@
   <script src="js/modules/output.js"></script>
   <script src="js/modules/copy.js"></script>
   <script src="js/modules/clear.js"></script>
-  <script src="js/modules/errorHint.js"></script>
   <script src="js/modules/theme.js"></script>
   <script src="js/modules/tooltipInit.js"></script>
   <script src="js/modules/tooltipAutoHide.js"></script>
