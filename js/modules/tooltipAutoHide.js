@@ -5,12 +5,8 @@
     let clickTimeout;
 
     function hideAllTooltips() {
-        const tooltips = document.querySelectorAll('.tooltip');
-        tooltips.forEach(tooltip => {
-            const instance = bootstrap.Tooltip.getInstance(tooltip.previousElementSibling);
-            if (instance) {
-                instance.hide();
-            }
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(trigger => {
+            bootstrap.Tooltip.getInstance(trigger)?.hide();
         });
     }
 

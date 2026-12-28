@@ -8,7 +8,7 @@
     const savedTheme = localStorage.getItem('theme');
 
     // Tema geçişleri için yumuşak animasyonlar
-    function applyTheme(theme, isSystemChange = false) {
+    function applyTheme(theme) {
         const isDark = theme === 'dark';
 
         // Tema geçişi animasyonu için transition sınıfı ekle
@@ -24,20 +24,15 @@
             toggleBtn.classList.add(isDark ? 'glow-sun' : 'glow-moon');
         });
 
-        // LocalStorage'a kaydet (sistem değişimi değilse)
-        if (!localStorage.getItem('theme')) {
-            localStorage.setItem('theme', theme);
-        }
-
         // Animasyon sınıfını kaldır
         setTimeout(() => {
             body.classList.remove('theme-transition');
         }, 400);
     }
 
-    // Başlangıç teması - Settings'den varsayılanı al, yoksa kullanıcı tercihini veya sistem tercihini kullan
+    // Başlangıç teması: kullanıcı tercihi > Settings varsayılanı > sistem tercihi
     const defaultTheme = window.Settings?.defaultTheme;
-    const initialTheme = defaultTheme || savedTheme || (prefersDark ? 'dark' : 'light');
+    const initialTheme = savedTheme || defaultTheme || (prefersDark ? 'dark' : 'light');
     applyTheme(initialTheme);
 
     // Tema değiştirme
@@ -52,13 +47,14 @@
         }, 150);
 
         applyTheme(newTheme);
+        localStorage.setItem('theme', newTheme);
     });
 
     // Sistem teması değişimi dinleyicisi
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-        if (!localStorage.getItem('theme')) {
+        if (!localStorage.getItem('theme') && !defaultTheme) {
             const newTheme = e.matches ? 'dark' : 'light';
-            applyTheme(newTheme, true);
+            applyTheme(newTheme);
         }
     });
 
