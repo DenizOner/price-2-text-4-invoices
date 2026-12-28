@@ -4,13 +4,16 @@
     const Core = DIContainer.resolve('Core');
     const Constants = window.Constants;
     const Utils = window.Utils;
+    const Validation = window.Validation;
 
     const copyBtn = document.getElementById('copyBtn');
     const resultEl = document.getElementById(Constants.ELEMENT_IDS.RESULT);
 
     copyBtn.addEventListener('click', async () => {
-        if (!resultEl.textContent.trim()) {
-            Utils.showToast(window.t('toast.noTextToCopy'), 'danger');
+        // Kopyalamadan önce çıktıyı güncelle; eksik bilgi varsa nedenini göster
+        const problem = window.generateOutput();
+        if (problem) {
+            Validation.handleFieldError(problem.field, window.t(problem.errorKey));
 
             // Hata durumunda buton sallanma efekti
             copyBtn.classList.add('shake');
@@ -19,7 +22,7 @@
         }
 
         try {
-            if (typeof chrome !== 'undefined' && chrome.runtime) {
+            if (typeof chrome !== 'undefined' && chrome.runtime?.id) {
                 // Chrome uzantısı bağlamında mesajlaşma kullan
                 await new Promise((resolve, reject) => {
                     chrome.runtime.sendMessage({ action: 'copyToClipboard', text: resultEl.textContent }, (response) => {
@@ -54,8 +57,13 @@
             range.selectNodeContents(resultEl);
             sel.removeAllRanges();
             sel.addRange(range);
-            document.execCommand('copy');
+            const copied = document.execCommand('copy');
             sel.removeAllRanges();
+
+            if (!copied) {
+                Utils.showToast(window.t('toast.copyError'), 'danger');
+                return;
+            }
 
             // Fallback başarı mesajı
             Utils.showToast(window.t('toast.copySuccess'), 'success');
