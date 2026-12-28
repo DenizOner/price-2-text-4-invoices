@@ -33,13 +33,13 @@
             "requiredAlan": "Please enter the receiver account information."
         },
         "output": {
-            "kartSahibi": "Cardholder:",
-            "gonderenHesap": "Sender Account:",
-            "alanHesap": "Receiver Account:",
+            "kartSahibi": "Cardholder",
+            "gonderenHesap": "Sender Account",
+            "alanHesap": "Receiver Account",
             "odenmemisNote": "The due date of this invoice is 7 business days from the invoice date. Legal rights are reserved if not paid by the due date."
         },
         "paymentTexts": {
-            "odenmemis": "Issued as open / uncollected",
+            "odenmemis": "Issued as open / uncollected.",
             "nakit": "Received in cash and in kind.",
             "eft": "Received via bank transfer or EFT.",
             "pos": "Received through the POS device registered to our business.",
@@ -63,6 +63,7 @@
             "lira": "Turkish Lira",
             "lira_plural": "Turkish Liras",
             "kurus": "Kurus",
+            "kurus_plural": "Kurus",
             "yalniz": "Only",
             "belirtilmemis": "Unspecified",
             "sifir": "Zero",
@@ -74,7 +75,8 @@
             "cent_plural": "Cents",
             "euro": "Euro",
             "euro_plural": "Euros",
-            "cent_euro": "Cent"
+            "cent_euro": "Cent",
+            "cent_euro_plural": "Cents"
         },
         "html": {
             "title": "Convert Price to Text",
@@ -104,7 +106,7 @@
         "numbers": {
             "ones": ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"],
             "tens": ["", "Ten", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"],
-            "teens": ["", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"],
+            "teens": ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"],
             "thousands": ["", "Thousand", "Million", "Billion", "Trillion", "Quadrillion", "Quintillion"]
         },
         "formatting": {
